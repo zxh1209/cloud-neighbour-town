@@ -478,8 +478,8 @@ const SISTERS={
    bow:"#fff3d6",bowEdge:"#e0b878",mColor:"#d98a4a",skin:"#fff1e6"},
  zhiwei:{hair:"#c3e4f7",hairD:"#8fc3e8",hairL:"#eef8ff",eye:"#3a7fc4",
    bow:"#ffffff",bowEdge:"#7fb069",mColor:"#5a9a4a",skin:"#fff6ec"},
- ache:{hair:"#e8d9a8",hairD:"#c9ae6e",hairL:"#fff3d0",eye:"#4a7a5a",
-   bow:"#ffffff",bowEdge:"#2e8b74",mColor:"#2e8b74",skin:"#ffedd8"}
+ ache:{hair:"#9fd3f2",hairD:"#6fb3dd",hairL:"#dff3ff",eye:"#2f7fc4",
+   bow:"#ffffff",bowEdge:"#6fb3dd",mColor:"#2f7fc4",skin:"#fff1e6"}
 };
 
 /* bow hairclip with cursive M woven into the ribbon */
@@ -560,10 +560,7 @@ function drawSister(who,x,y,s,opts){
       lock(d*56,-70,58,15,d,pal.hair,pal.hairD);
       lock(d*44,-46,44,12,d,pal.hairL,pal.hairD);
     }
-  }else if(who==="ache"){ // boy: short light hair, no long locks
-    curve([[-40,-118],[-44,-146],[-14,-160],[20,-158],[42,-142],[40,-112],
-           [30,-124],[0,-130],[-30,-124]],pal.hair,pal.hairD,2.4);
-  }else{ // long wavy back hair (zhang/han/chen/zhiwei)
+  }else{ // long wavy back hair (zhang/han/chen/zhiwei/ache: light-blue long hair)
     curve([[-38,-132],[-58,-80],[-50,-30],[-64,-8],[-40,2],[-30,-22],
            [-14,-4],[0,4],[14,-4],[30,-22],[40,2],[64,-8],[50,-30],
            [58,-80],[38,-132],[0,-148]],pal.hair,pal.hairD,2.4);
@@ -580,7 +577,7 @@ function drawSister(who,x,y,s,opts){
       const ly=opts.moving?-Math.max(0,(d<0?-legSwing:legSwing))*.5:0;
       if(who==="han"){ // cream pants
         rr(lx-9,-40+ly,18,34,7,"#fdf6e3","#e3d3ae",2);
-      }else if(who==="ache"){ // boy: teal trousers
+      }else if(who==="ache"){ // teal trousers under guide jacket + scarf
         rr(lx-9,-42+ly,18,36,7,"#3a7a8c","#2a5a6a",2);
       }else{ // skin + white socks
         rr(lx-7.5,-38+ly,15,26,7,pal.skin);
@@ -650,7 +647,7 @@ function drawSister(who,x,y,s,opts){
     for(let i=-2;i<=2;i++)ell(i*11,-63,5.5,4.5,"#e4f7f0");
     ell(0,-92,5,5,"#ffd97a"); // warm-light brooch
     ell(0,-92,10,10,"rgba(255,220,140,.4)");
-  }else if(who==="ache"){ // boy: teal guide jacket + M badge
+  }else if(who==="ache"){ // teal guide jacket + M badge + light-cyan scarf
     curve([[-21,-98],[21,-98],[25,-44],[12,-40],[-12,-40],[-25,-44]],
           "#2e8b74","#1f6352",2.4);
     path([[-6,-98],[6,-98],[4,-46],[-4,-46]],"#eafff6");
@@ -663,6 +660,14 @@ function drawSister(who,x,y,s,opts){
     path([[-13,-100],[0,-90],[-4,-104]],"#57b89e","#1f6352",1.8);
     path([[13,-100],[0,-90],[4,-104]],"#57b89e","#1f6352",1.8);
     rr(-19,-58,13,11,4,"#57b89e","#1f6352",1.8); // pocket
+    // light-cyan scarf (浅青色围巾): wrap + two tails with fringe
+    curve([[-23,-104],[0,-112],[23,-104],[25,-84],[10,-76],[0,-84],[-10,-76],[-25,-84]],
+          "#bfe9e2","#7fc4b8",2.4);
+    curve([[8,-80],[20,-78],[18,-52],[10,-58],[6,-50]],"#a8ddd4","#7fc4b8",2.2);
+    curve([[-18,-78],[-8,-80],[-9,-56],[-15,-62],[-19,-54]],"#c9f0e8","#7fc4b8",2.2);
+    ctx.strokeStyle="#7fc4b8";ctx.lineWidth=1.8;ctx.lineCap="round";
+    for(const fx of[9,13,17]){ctx.beginPath();ctx.moveTo(fx,-54);ctx.lineTo(fx,-47);ctx.stroke();}
+    ell(0,-92,5,5,"#8fd8f2"); // water-drop scarf pin
   }else{ // han orange hoodie
     curve([[-22,-98],[22,-98],[26,-44],[12,-40],[-12,-40],[-26,-44]],
           "#ff8a3c","#e05f16",2.4);
@@ -793,8 +798,7 @@ function drawSister(who,x,y,s,opts){
   ell(0,hy,40,37,pal.skin);
   // ears
   ell(-39,hy+6,7,9,pal.skin);ell(39,hy+6,7,9,pal.skin);
-  // blush (lighter for the boy)
-  const blushA=who==="ache"?.28:.55;
+  const blushA=.55;
   ell(-24,hy+15,9,5.5,`rgba(255,140,160,${blushA})`);
   ell(24,hy+15,9,5.5,`rgba(255,140,160,${blushA})`);
   ctx.strokeStyle="rgba(240,110,140,.7)";ctx.lineWidth=1.4;ctx.lineCap="round";
@@ -819,13 +823,7 @@ function drawSister(who,x,y,s,opts){
   }
 
   /* ---- front hair / bangs ---- */
-  if(who==="ache"){ // boy: short swept fringe, short sides, ears show
-    curve([[-41,hy-6],[-43,hy-36],[-18,hy-54],[16,hy-54],[41,hy-38],[41,hy-4],
-           [30,hy-16],[20,hy-26],[6,hy-18],[-8,hy-28],[-22,hy-18],[-32,hy-24]],
-          pal.hair,pal.hairD,2.4);
-    curve([[-41,hy-8],[-38,hy+16],[-30,hy+8],[-32,hy-14]],pal.hair,pal.hairD,2);
-    curve([[41,hy-8],[38,hy+16],[30,hy+8],[32,hy-14]],pal.hair,pal.hairD,2);
-  }else{
+  { // bangs + side locks (ache: light-blue long hair)
     curve([[-41,hy-10],[-42,hy-38],[-16,hy-52],[14,hy-52],[40,hy-40],[41,hy-8],
            [32,hy-20],[26,hy-6],[17,hy-18],[9,hy-4],[0,hy-17],[-9,hy-4],
            [-17,hy-18],[-26,hy-6],[-32,hy-20]],pal.hair,pal.hairD,2.4);
@@ -866,7 +864,14 @@ function drawSister(who,x,y,s,opts){
     ctx.beginPath();ctx.moveTo(0,6);ctx.lineTo(-7,-9);
     ctx.moveTo(0,6);ctx.lineTo(7,-9);ctx.stroke();
     ctx.restore();}
-  // ache: no bow — short hair + M badge on jacket
+  if(who==="ache"){drawBow(-40,hy-33,1.05,pal,-.28);     // M bow hairclip
+    // water-drop earrings (水滴耳坠) below both ears, over side locks
+    for(const d of[-1,1]){
+      ell(d*41,hy+13,2.2,2.2,"#ffffff");
+      curve([[d*41,hy+15],[d*47,hy+27],[d*44,hy+36],[d*41,hy+38],
+             [d*38,hy+36],[d*35,hy+27]],"#8fd8f2","#4aa3d8",2);
+      ell(d*39,hy+29,2.2,3.4,"rgba(255,255,255,.85)");
+    }}
   if(who==="zhen"){
     drawBow(0,hy-56,1.15,pal,0);                            // big pink bow on top
     drawBow(-37,hy-26,.62,pal,-.35);                        // pink-white M clip L
